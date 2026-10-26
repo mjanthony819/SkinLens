@@ -1,7 +1,8 @@
 """Fair same-split comparison: frozen ImageNet backbone + linear probe vs the SkinLens hand-set score.
 
 Uses the SAME 500-image HAM10000 subset as scripts/validate_score.py (seed 2026: 150 melanoma +
-350 other), the SAME AUC implementation and bootstrap, and a LESION-GROUPED ~70/30 split built
+350 other), the SAME AUC implementation and bootstrap (imported from validate_score.py, not
+duplicated), and a LESION-GROUPED ~70/30 split built
 from the official ISIC2018_Task3_Training_LesionGroupings.csv so that no lesion_id appears in
 both train and test.
 
@@ -17,10 +18,12 @@ Honest scope:
 import argparse, csv, io, json, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # sibling scripts, so the import works from any cwd
 import numpy as np
 from PIL import Image
 from remotezip import RemoteZip
 from skinlens.pipeline import analyze, VERSION
+from validate_score import auc, boot_ci  # one implementation, shared with the score validation
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://isic-archive.s3.amazonaws.com/challenges/2018/'
@@ -28,29 +31,6 @@ IMG_URL = BASE + 'ISIC2018_Task3_Training_Input.zip'
 GT_URL = BASE + 'ISIC2018_Task3_Training_GroundTruth.zip'
 GT_NAME = 'ISIC2018_Task3_Training_GroundTruth/ISIC2018_Task3_Training_GroundTruth.csv'
 GROUPS_URL = BASE + 'ISIC2018_Task3_Training_LesionGroupings.csv'
-
-
-def auc(score, y):
-    """Rank-based (Mann-Whitney) AUC with average ranks for ties. Identical to validate_score.py."""
-    score = np.asarray(score, float); y = np.asarray(y, bool)
-    order = np.argsort(score, kind='mergesort'); s = score[order]; ranks = np.empty(len(s))
-    i = 0
-    while i < len(s):
-        j = i
-        while j + 1 < len(s) and s[j+1] == s[i]: j += 1
-        ranks[i:j+1] = (i+j)/2 + 1; i = j+1
-    r = np.empty(len(s)); r[order] = ranks
-    n1 = y.sum(); n0 = (~y).sum()
-    return float((r[y].sum() - n1*(n1+1)/2) / (n1*n0))
-
-
-def boot_ci(score, y, n=2000, seed=2026):
-    """Stratified bootstrap CI. Identical to validate_score.py."""
-    rng = np.random.default_rng(seed); pos = np.flatnonzero(y); neg = np.flatnonzero(~y); out = []
-    for _ in range(n):
-        idx = np.concatenate([rng.choice(pos, len(pos)), rng.choice(neg, len(neg))])
-        out.append(auc(score[idx], y[idx]))
-    return np.quantile(out, [.025, .975]).tolist()
 
 
 def main():
