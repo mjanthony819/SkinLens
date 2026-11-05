@@ -9,11 +9,12 @@ from skinlens.pipeline import analyze
 ROOT=Path(__file__).resolve().parent
 st.set_page_config(page_title='SkinLens | Explainable lesion analysis',page_icon='🔬',layout='wide')
 st.markdown('''<style>
-.stApp {background: #faf9f7; color: #251f21;}
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+.stApp {background: #0B0B0C; color: #FFFFFF;}
 .block-container {max-width: 1150px; padding-top: 4rem;}
-h1,h2,h3 {letter-spacing: -.025em;}
-[data-testid="stMetric"] {background: white; padding: 18px; border: 1px solid #eae9ea; border-radius: 12px;}
-[data-testid="stMetricValue"] {color: #356d5f; font-size: 1.65rem;}
+h1,h2,h3 {font-family: 'Instrument Serif', Georgia, serif !important; letter-spacing: -.025em;}
+[data-testid="stMetric"] {background: #151517; padding: 18px; border: 1px solid #26262B; border-radius: 12px;}
+[data-testid="stMetricValue"] {color: #C6F432; font-size: 1.65rem;}
 [data-testid="stAlert"] {border-radius: 10px;}
 </style>''',unsafe_allow_html=True)
 st.caption('CLASSICAL IMAGE PROCESSING  /  CODETHECURE  /  DIP PORTFOLIO')
