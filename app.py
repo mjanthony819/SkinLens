@@ -10,11 +10,12 @@ ROOT=Path(__file__).resolve().parent
 st.set_page_config(page_title='SkinLens | Explainable lesion analysis',page_icon='🔬',layout='wide')
 st.markdown('''<style>
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
-.stApp {background: #0B0B0C; color: #FFFFFF;}
+.stApp {background: #02070A; color: #FFFFFF;}
 .block-container {max-width: 1150px; padding-top: 4rem;}
 h1,h2,h3 {font-family: 'Instrument Serif', Georgia, serif !important; letter-spacing: -.025em;}
-[data-testid="stMetric"] {background: #151517; padding: 18px; border: 1px solid #26262B; border-radius: 12px;}
-[data-testid="stMetricValue"] {color: #C6F432; font-size: 1.65rem;}
+[data-testid="stMetric"] {background: #07131C; padding: 18px; border: 1px solid #123049; border-radius: 12px;}
+[data-testid="stMetricValue"] {color: #0297DE; font-size: 1.65rem;}
+[data-testid="stMetricLabel"] {color: #FC734D;}
 [data-testid="stAlert"] {border-radius: 10px;}
 </style>''',unsafe_allow_html=True)
 st.caption('CLASSICAL IMAGE PROCESSING  /  CODETHECURE  /  DIP PORTFOLIO')
@@ -81,3 +82,4 @@ if metric_path.exists():
     st.caption('Quality gate limit: it flags 35 of 250 images but catches only 24 of the 84 segmentation failures (IoU < 0.5); 60 unflagged images still failed. No Unreliable label does not mean the outline is right.')
     st.caption('Measured mask overlap only, not sensitivity, specificity, melanoma accuracy, or clinical safety. Metrics apply to the default settings. Evaluation and failure examples are in reports/.')
 st.caption('Classical only: morphology, inpainting, Otsu thresholding, connected components, geometric features. No CNNs, no deep learning, no hidden model.')
+
